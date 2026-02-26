@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap - Nativa Inversiones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .sitemap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Nodo raíz */
+        .root-node {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 25px 50px;
+            border-radius: 50px;
+            font-size: 1.4em;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .root-node::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 30px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Grid de secciones */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* Tarjeta de sección */
+        .section-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            border-left: 5px solid;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 20px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Colores por sección */
+        .section-card.hero { border-left-color: #ff6b6b; }
+        .section-card.about { border-left-color: #4ecdc4; }
+        .section-card.services { border-left-color: #45b7d1; }
+        .section-card.architecture { border-left-color: #f9ca24; }
+        .section-card.legal { border-left-color: #6c5ce7; }
+        .section-card.partners { border-left-color: #fd79a8; }
+        .section-card.catalog { border-left-color: #00b894; }
+        .section-card.contact { border-left-color: #e17055; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .section-number {
+            background: #2d3436;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .section-icon {
+            font-size: 1.5em;
+            margin-left: auto;
+        }
+
+        .section-content {
+            color: #636e72;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .subsections {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .subsection {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            color: #2d3436;
+            border-left: 3px solid #dfe6e9;
+            transition: all 0.2s;
+        }
+
+        .subsection:hover {
+            background: #e9ecef;
+            border-left-color: #74b9ff;
+            transform: translateX(5px);
+        }
+
+        .cta-badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #74b9ff;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            margin-right: 5px;
+            margin-top: 5px;
+        }
+
+        .special-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Conectores visuales */
+        .connector {
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.3);
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .connector::before,
+        .connector::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .connector::before { left: 0; }
+        .connector::after { right: 0; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .root-node {
+                padding: 20px 30px;
+                font-size: 1.1em;
+            }
+        }
+
+        /* Animación de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .section-card:nth-child(1) { animation-delay: 0.1s; }
+        .section-card:nth-child(2) { animation-delay: 0.2s; }
+        .section-card:nth-child(3) { animation-delay: 0.3s; }
+        .section-card:nth-child(4) { animation-delay: 0.4s; }
+        .section-card:nth-child(5) { animation-delay: 0.5s; }
+        .section-card:nth-child(6) { animation-delay: 0.6s; }
+        .section-card:nth-child(7) { animation-delay: 0.7s; }
+        .section-card:nth-child(8) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗺️ Sitemap Nativa Inversiones</h1>
+            <p>Estructura de Navegación Optimizada para Móvil</p>
+        </div>
+
+        <div class="sitemap">
+            <!-- Nodo Raíz -->
+            <div class="root-node">
+                🏠 HOME<br>
+                <small>Nativa Inversiones</small>
+            </div>
+
+            <!-- Grid de Secciones -->
+            <div class="sections-grid">
+                
+                <!-- 1. Hero -->
+                <div class="section-card hero">
+                    <div class="section-header">
+                        <div class="section-number">1</div>
+                        <div class="section-title">Hero: Propuesta de Valor</div>
+                        <div class="section-icon">🎯</div>
+                    </div>
+                    <div class="section-content">
+                        "Desarrollamos y gestionamos tus proyectos inmobiliarios de principio a fin"
+                    </div>
+                    <div class="subsections">
+                        <div class="subsection">
+                            <strong>CTA Primario:</strong> Ver Propiedades
+                            <span class="cta-badge">ACCIONES RÁPIDAS</span>
+                        </div>
+                        <div class="subsection">
+                            <strong>CTA Secundario:</strong> Asesoría Legal
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Quiénes Somos -->
+                <div class="section-card about">
+                    <div class="section-header">
+                        <div class="section-number">2</div>
+                        <div class="section-title">Quiénes Somos & ADN Nativa</div>
+                        <div class="section-icon">🧬</div>
+                    </div>
+                    <div class="section-content">
+                        Gestión de proyectos propios y de terceros con enfoque humano
+                    </div>
+                    <div class="subsections">
+                        <div class="subsection">
+                            <strong>Historia:</strong> Trayectoria y experiencia
+                        </div>
+                        <div class="subsection">
+                            <strong>Cultura:</strong> 6 Valores orientados a personas
+                            <span class="tag">Visual</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Servicios Express -->
+                <div class="section-card services">
+                    <div class="section-header">
+                        <div class="section-number">3</div>
+                        <div class="section-title">Servicios Express</div>
+                        <div class="section-icon">⚡</div>
+                    </div>
+                    <div class="section-content">
+                        Navegación táctil optimizada para pulgar
+                    </div>
+                    <div class="subsections">
+                        <div class="subsection">🏗️ Arquitectura</div>
+                        <div class="subsection">⚖️ Legal</div>
+                        <div class="subsection">🏠 Compra/Venta</div>
+                        <div class="subsection">💡 Asesoría</div>
+                        <div class="subsection">💳 Créditos Hipotecarios</div>
+                        <div class="subsection">🌱 Terrenos</div>
+                    </div>
+                </div>
+
+                <!-- 4. Departamento Arquitectura -->
+                <div class="section-card architecture">
+                    <div class="section-header">
+                        <div class="section-number">4</div>
+                        <div class="section-title">Departamento de Arquitectura</div>
+                        <div class="section-icon">🏗️</div>
+                    </div>
+                    <span class="special-badge">SECCIÓN ESPECIAL</span>
+                    <div class="section-content">
+                        Asesoría técnica integral desde la génesis hasta el fin
+                    </div>
+                    <div class="subsections">
+                        <div class="subsection">
+                            <strong>Líder:</strong> Líber Torres V., Arquitecto
+                        </div>
+                        <div class="subsection">
+                            <strong>Servicios:</strong> Loteos, Regularizaciones, Presupuestos
+                        </div>
+                        <div class="subsection">
+                            <strong>Portafolio:</strong> Galería deslizable (Swipe)
+                            <span class="tag">Mobile First</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Departamento Legal -->
+                <div class="section-card legal">
+                    <div class="section-header">
+                        <div class="section-number">5</div>
+                        <div class="section-title">Departamento Legal (Fiscalía)</div>
+                        <div class="section-icon">⚖️</div>
+                    </div>
+                    <span class="special-badge">SECCIÓN ESPECIAL</span>
+                    <div class="section-content">
+                        Servicio jurídico integral para inversión segura
+                    </div>
+                    <div class="subsections">
+                        <div class="subsection">
+                            <strong>Experticia:</strong> Estudio de títulos
+                        </div>
+                        <div class="subsection">
+                            <strong>Documentación:</strong> Redacción de escrituras públicas
+                        </div>
+                        <div class="subsection">
+                            <strong>Valor Agregado:</strong> Posesiones efectivas + Conservador Bienes Raíces
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Alianzas -->
+                <div class="section-card partners">
+                    <div class="section-header">
+                        <div class="section-number">6</div>
+                        <div class="section-title">Alianzas Estratégicas</div>
+                        <div class="section-icon">🤝</div>
+                    </div>
+                    <div class="section-content">
+                        Red de confianza con instituciones financieras
+                    </div>
+                    <div class="subsections">
+                        <div class="subsection">
+                            <strong>Formato:</strong> Carrusel infinito de logos
+                            <span class="tag">Auto-scroll</span>
+                        </div>
+                        <div class="subsection">
+                            <strong>Partners:</strong> Bancos, Mutuarias, Inmobiliarias líderes
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Catálogo -->
+                <div class="section-card catalog">
+                    <div class="section-header">
+                        <div class="section-number">7</div>
+                        <div class="section-title">Catálogo de Propiedades</div>
+                        <div class="section-icon">🏘️</div>
+                    </div>
+                    <div class="section-content">
+                        Fichas técnicas limpias en formato vertical
+                    </div>
+                    <div class="subsections">
+                        <div class="subsection">
+                            <strong>Quilpué:</strong> Casa nueva, 4 niveles, 116m², 3Hab/3Baños
+                        </div>
+                        <div class="subsection">
+                            <strong>La Florida:</strong> Casa 3 pisos, 180m², 4Hab/4Baños
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Contacto -->
+                <div class="section-card contact">
+                    <div class="section-header">
+                        <div class="section-number">8</div>
+                        <div class="section-title">Conversión y Localización</div>
+                        <div class="section-icon">📍</div>
+                    </div>
+                    <div class="section-content">
+                        <em>"Hacemos que las cosas pasen"</em>
+                    </div>
+                    <div class="subsections">
+                        <div class="subsection">
+                            <strong>Contacto Directo:</strong> WhatsApp + Llamada
+                            <span class="cta-badge">CLICK TO CALL</span>
+                        </div>
+                        <div class="subsection">
+                            <strong>Formulario:</strong> Versión simplificada
+                        </div>
+                        <div class="subsection">
+                            <strong>Oficinas:</strong> Las Condes + Presencia Ñuñoa
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; color: white; opacity: 0.8;">
+            <p>📱 Optimizado para Mobile | 🎨 Diseño Responsive | ⚡ Navegación Táctil</p>
+        </div>
+    </div>
+</body>
+</html>
